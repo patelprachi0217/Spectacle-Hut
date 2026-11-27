@@ -43,6 +43,11 @@ function InnerHeroSection({
         [0, 10]
     )
 
+    const backgroundFilter = useTransform(
+        backgroundBlur,
+        (value) => `blur(${value}px)`
+    )
+
     // HEADING MOVEMENT
     const textY = useTransform(
         scrollYProgress,
@@ -60,11 +65,11 @@ function InnerHeroSection({
     return (
         <section
             ref={containerRef}
-            className="relative h-[200vh] w-full"
+            className="relative h-[150vh] sm:h-[170vh] lg:h-[200vh] w-full"
         >
 
             {/* STICKY HERO */}
-            <div className="sticky top-0 h-screen w-full overflow-hidden">
+            <div className="sticky top-0 h-screen min-h-[500px] w-full overflow-hidden">
 
                 {/* BACKGROUND IMAGE */}
                 <motion.div
@@ -72,10 +77,7 @@ function InnerHeroSection({
                     style={{
                         scale: backgroundScale,
                         opacity: backgroundOpacity,
-                        filter: useTransform(
-                            backgroundBlur,
-                            (value) => `blur(${value}px)`
-                        ),
+                        filter: backgroundFilter,
                     }}
                 >
                     <img
@@ -90,22 +92,22 @@ function InnerHeroSection({
 
                 {/* CONTENT */}
                 <motion.div
-                    className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 text-center"
                     style={{
                         y: textY,
                         opacity: textOpacity,
                     }}
                 >
 
-                    <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.35em] text-white md:text-xs">
+                    <p className="mb-4 sm:mb-5 text-[9px] sm:text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] md:tracking-[0.35em] text-white">
                         {eyebrow}
                     </p>
 
-                    <h1 className="font-serif text-5xl font-medium uppercase tracking-[0.18em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+                    <h1 className="max-w-full break-words font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium uppercase tracking-[0.1em] sm:tracking-[0.15em] lg:tracking-[0.18em] text-white">
                         {title}
                     </h1>
 
-                    <div className="mt-6 h-px w-12 bg-[#B88943]" />
+                    <div className="mt-5 sm:mt-6 h-px w-10 sm:w-12 bg-[#B88943]" />
 
                 </motion.div>
 
