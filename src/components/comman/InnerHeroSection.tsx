@@ -63,6 +63,7 @@ function InnerHeroSection({
     )
 
     return (
+
         <section
             ref={containerRef}
             className="relative h-[150vh] sm:h-[170vh] lg:h-[200vh] w-full"
@@ -80,15 +81,21 @@ function InnerHeroSection({
                         filter: backgroundFilter,
                     }}
                 >
+
                     <img
                         src={backgroundImage}
                         alt={title}
-                        className="h-full w-full object-cover object-center"
+                        onError={() => console.error(
+                            "Hero image failed to load:",
+                            backgroundImage
+                        )}
+                        className="w-full h-full object-cover object-center"
                     />
+
                 </motion.div>
 
                 {/* DARK OVERLAY */}
-                <div className="absolute inset-0 bg-black/25" />
+                <div className="absolute inset-0 bg-black/25 pointer-events-none" />
 
                 {/* CONTENT */}
                 <motion.div

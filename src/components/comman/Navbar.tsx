@@ -1,6 +1,10 @@
+
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import { motion, AnimatePresence } from "motion/react"
+
 import logo from "../../assets/logo.png"
+
 import {
     FiSearch,
     FiInstagram,
@@ -8,11 +12,17 @@ import {
     FiMenu,
     FiX
 } from "react-icons/fi"
+
 import { NAV } from "../../data/nav"
+import MobileMenu from "./MobileMenu"
 
 function Navbar() {
 
     const [isOpen, setIsOpen] = useState(false)
+
+    const closeMenu = () => {
+        setIsOpen(false)
+    }
 
     return (
         <nav className="sticky top-0 left-0 z-50 w-full bg-[#F7F4EC] border-b border-[#DEDCD4]">
@@ -21,7 +31,7 @@ function Navbar() {
 
                 {/* Logo */}
                 <div className="flex items-center shrink-0">
-                    <Link to="/">
+                    <Link to="/" onClick={closeMenu}>
                         <img
                             src={logo}
                             alt="Spectacle Hut"
@@ -89,66 +99,56 @@ function Navbar() {
                         <FiSearch size={18} />
                     </button>
 
+                    {/* Animated Menu Button */}
                     <button
                         type="button"
                         aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
                         onClick={() => setIsOpen(!isOpen)}
                         className="w-10 h-10 rounded-full border border-[#D5D3CB] flex items-center justify-center"
                     >
-                        {isOpen ? <FiX size={21} /> : <FiMenu size={21} />}
+
+                        <AnimatePresence mode="wait" initial={false}>
+
+                            {isOpen ? (
+
+                                <motion.span
+                                    key="close"
+                                    initial={{ rotate: -90, opacity: 0 }}
+                                    animate={{ rotate: 0, opacity: 1 }}
+                                    exit={{ rotate: 90, opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <FiX size={21} />
+                                </motion.span>
+
+                            ) : (
+
+                                <motion.span
+                                    key="menu"
+                                    initial={{ rotate: 90, opacity: 0 }}
+                                    animate={{ rotate: 0, opacity: 1 }}
+                                    exit={{ rotate: -90, opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <FiMenu size={21} />
+                                </motion.span>
+
+                            )}
+
+                        </AnimatePresence>
+
                     </button>
 
                 </div>
 
             </div>
 
-            {/* Mobile Navigation */}
-            <div
-                className={`lg:hidden overflow-hidden transition-all duration-300
-                    ${isOpen ? "max-h-150 opacity-100" : "max-h-0 opacity-0"}`}
-            >
-
-                <div className="px-6 pb-5 pt-2 border-t border-[#DEDCD4] flex flex-col text-[#142D30] font-['Montserrat']">
-
-                    {NAV.map((item, index) => (
-                        <div key={index} className="border-b border-[#DEDCD4]">
-
-                            <div className="flex items-center justify-between py-3">
-
-                                <Link
-                                    to={item.href}
-                                    className="text-sm font-medium hover:text-[#B88943] transition-colors"
-                                >
-                                    {item.label}
-                                </Link>
-
-                            </div>
-                        </div>
-                    ))}
-
-                    {/* Mobile Social Icons */}
-                    <div className="flex items-center gap-3 pt-5">
-
-                        <button
-                            type="button"
-                            aria-label="Instagram"
-                            className="w-10 h-10 rounded-full border border-[#D5D3CB] flex items-center justify-center"
-                        >
-                            <FiInstagram size={17} />
-                        </button>
-
-                        <button
-                            type="button"
-                            aria-label="Facebook"
-                            className="w-10 h-10 rounded-full border border-[#D5D3CB] flex items-center justify-center"
-                        >
-                            <FiFacebook size={17} />
-                        </button>
-
-                    </div>
-
-                </div>
-            </div>
+            {/* Mobile Menu Component */}
+            <MobileMenu
+                isOpen={isOpen}
+                closeMenu={closeMenu}
+            />
 
         </nav>
     )
