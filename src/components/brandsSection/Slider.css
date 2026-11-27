@@ -1,0 +1,42 @@
+.brand-track {
+    display: flex;
+    width: max-content;
+    animation: brand-scroll 30s linear infinite;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 60px;
+    padding-right: 60px;
+}
+
+.brand-item {
+    width: 140px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-item img {
+    max-width: 100%;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.brand-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes brand-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
