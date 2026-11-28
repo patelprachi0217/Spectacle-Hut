@@ -12,6 +12,7 @@ export interface Category {
     id: number
     title: string
     description: string
+    category: string
     image: string
     size: "large" | "medium" | "wide"
 }
@@ -21,6 +22,7 @@ export const CATEGORIES: Category[] = [
         id: 1,
         title: "Men",
         description: "Explore Men's Collection",
+        category: "Men",
         image: men,
         size: "large"
     },
@@ -28,6 +30,7 @@ export const CATEGORIES: Category[] = [
         id: 2,
         title: "Women",
         description: "Explore Women's Collection",
+        category: "Women",
         image: women,
         size: "medium"
     },
@@ -35,6 +38,7 @@ export const CATEGORIES: Category[] = [
         id: 3,
         title: "New Arrivals",
         description: "Discover What's New",
+        category: "",
         image: new_arrivals,
         size: "wide"
     },
@@ -42,6 +46,7 @@ export const CATEGORIES: Category[] = [
         id: 4,
         title: "Meta AI",
         description: "Experience Smart Eyewear",
+        category: "",
         image: meta_ai,
         size: "medium"
     },
@@ -49,6 +54,7 @@ export const CATEGORIES: Category[] = [
         id: 5,
         title: "Sun Glasses",
         description: "Find Your Summer Look",
+        category: "Sunglasses",
         image: sunglasses,
         size: "large"
     },
@@ -56,6 +62,7 @@ export const CATEGORIES: Category[] = [
         id: 6,
         title: "Computer Glasses",
         description: "Comfort for your Screen Time",
+        category: "",
         image: comp_glasses,
         size: "medium"
     },
@@ -63,6 +70,7 @@ export const CATEGORIES: Category[] = [
         id: 7,
         title: "Sports Glasses",
         description: "Performance Meets Collection",
+        category: "",
         image: sports_glasses,
         size: "medium"
     },
@@ -70,6 +78,7 @@ export const CATEGORIES: Category[] = [
         id: 8,
         title: "Optical",
         description: "Everyday Optical Collection",
+        category: "",
         image: optical,
         size: "medium"
     },
@@ -77,6 +86,7 @@ export const CATEGORIES: Category[] = [
         id: 9,
         title: "Contact Lenses",
         description: "See Clearly, Feel Freely",
+        category: "",
         image: contact_lenses,
         size: "large"
     },
