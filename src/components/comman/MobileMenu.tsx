@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
 import { FiInstagram, FiFacebook } from "react-icons/fi"
@@ -18,22 +17,10 @@ function MobileMenu({ isOpen, closeMenu }: MobileMenuProps) {
 
                 <motion.div
                     key="mobile-menu"
-                    initial={{
-                        height: 0,
-                        opacity: 0,
-                    }}
-                    animate={{
-                        height: "auto",
-                        opacity: 1,
-                    }}
-                    exit={{
-                        height: 0,
-                        opacity: 0,
-                    }}
-                    transition={{
-                        duration: 0.4,
-                        ease: [0.22, 1, 0.36, 1],
-                    }}
+                    initial={{ height: 0, opacity: 0, }}
+                    animate={{ height: "auto", opacity: 1, }}
+                    exit={{ height: 0, opacity: 0, }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], }}
                     className="lg:hidden overflow-hidden"
                 >
 
@@ -44,18 +31,9 @@ function MobileMenu({ isOpen, closeMenu }: MobileMenuProps) {
 
                             <motion.div
                                 key={item.href}
-                                initial={{
-                                    opacity: 0,
-                                    y: 15,
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-                                transition={{
-                                    duration: 0.3,
-                                    delay: index * 0.07,
-                                }}
+                                initial={{ opacity: 0, y: 15, }}
+                                animate={{ opacity: 1, y: 0, }}
+                                transition={{ duration: 0.3, delay: index * 0.07, }}
                                 className="border-b border-[#DEDCD4]"
                             >
 
@@ -79,10 +57,7 @@ function MobileMenu({ isOpen, closeMenu }: MobileMenuProps) {
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.3,
-                                delay: NAV.length * 0.07,
-                            }}
+                            transition={{ duration: 0.3, delay: NAV.length * 0.07, }}
                             className="flex items-center gap-3 pt-5"
                         >
 
@@ -101,15 +76,10 @@ function MobileMenu({ isOpen, closeMenu }: MobileMenuProps) {
                             >
                                 <FiFacebook size={17} />
                             </button>
-
                         </motion.div>
-
                     </div>
-
                 </motion.div>
-
             )}
-
         </AnimatePresence>
     )
 }
