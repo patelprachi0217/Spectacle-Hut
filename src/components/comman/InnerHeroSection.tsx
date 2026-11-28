@@ -70,7 +70,7 @@ function InnerHeroSection({
         >
 
             {/* STICKY HERO */}
-            <div className="sticky top-0 h-screen min-h-[500px] w-full overflow-hidden">
+            <div className="sticky top-0 h-screen min-h-125 w-full overflow-hidden">
 
                 {/* BACKGROUND IMAGE */}
                 <motion.div
@@ -110,7 +110,7 @@ function InnerHeroSection({
                         {eyebrow}
                     </p>
 
-                    <h1 className="max-w-full break-words font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium uppercase tracking-[0.1em] sm:tracking-[0.15em] lg:tracking-[0.18em] text-white">
+                    <h1 className="max-w-full wrap-break-words font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium uppercase tracking-widest sm:tracking-[0.15em] lg:tracking-[0.18em] text-white">
                         {title}
                     </h1>
 
